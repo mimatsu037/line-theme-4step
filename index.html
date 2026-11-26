@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="ja"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff8f3">
+  <meta name="description" content="キャラのルール表、ボタンの作り分け、審査と販売まで。コピペ用プロンプト付き。">
+  <title>ChatGPT×LINE 着せかえ 4STEP｜みな</title>
+  <link rel="stylesheet" href="style.css">
+  
+<script src="copy.js" defer=""></script><style>
+/* Keep the original brushstroke signature and place the live title directly on the scene. */
+.restored-panel{text-align:center}
+.restored-panel>p,.honest-restored p{line-height:1.75;margin:12px 0}
+.restored-box{padding:14px;margin:16px 0;border:1px solid #e5c8b9;border-radius:14px;background:#fff8f2;color:#493e3c}
+.restored-box p+p{margin-top:9px}
+.legacy-types{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.legacy-types article{text-align:left;margin-block:8px}
+.legacy-types article:nth-child(2){background:#fcece4}
+.legacy-types ul{padding-left:1.25em;margin:8px 0;font-size:.95rem}
+.legacy-types li+li{margin-top:6px}
+.legacy-rates{margin:8px 0;display:grid;gap:8px}
+.legacy-rates>div{border-radius:8px;background:white;padding:7px}
+.legacy-rates dt{font-weight:750}
+.legacy-rates dd{margin:0;color:#874236;font-weight:900}
+.benefit-list.legacy-chapters li{padding-left:0}
+.benefit-list.legacy-chapters li::before{content:none}
+.honest-restored{background:#493e3c;color:#fff4eb}
+.honest-restored h2{text-align:center}
+.honest-questions{padding:12px 16px;background:#5f4f49;border-radius:12px;list-style:none}
+.honest-questions li+li{margin-top:6px}
+.final-line-button{display:grid;gap:2px;max-width:30rem;margin:18px auto 0;padding:12px;color:#fff;background:#13713f;border-radius:14px;text-decoration:none}
+.final-line-button span{font-size:.82rem}
+.final-offer{padding-bottom:4rem}
+@media(max-width:480px){.legacy-types{grid-template-columns:1fr;gap:0}}
+
+/* Match the reference offer's measured type scale; keep higher text contrast. */
+.benefits.restored-panel .book-kicker,.benefits.restored-panel .book-invite{font-size:.625rem;line-height:1.5}
+.benefits.restored-panel .book-kicker{font-weight:700}
+.benefits.restored-panel h2{font-size:1.125rem;font-weight:800;line-height:1.375}
+.benefits.restored-panel .legacy-chapters h3,.benefits.restored-panel .legacy-chapters li,.benefits.restored-panel .after h3{font-size:.75rem;font-weight:700;line-height:1.5}
+.benefits.restored-panel .book-summary{font-size:.6875rem;line-height:1.625}
+.benefits.restored-panel .after p,.benefits.restored-panel .note{font-size:.625rem;line-height:1.625}
+.benefits.restored-panel .book-support-tag,.final-line-button span{font-size:.5625rem;line-height:1.5}
+.benefits.restored-panel .book-support-tag,.final-line-button strong{font-weight:800}
+.final-line-button strong{font-size:.75rem;line-height:1.5}
+.benefits.restored-panel .book-invite,.benefits.restored-panel .book-summary,.benefits.restored-panel .after p,.benefits.restored-panel .note{color:#5c4941}
+.aid-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;list-style:none;padding:0!important;margin:9px 0;color:#703f35}
+.aid-flow li{display:grid;justify-items:center;align-content:start;gap:4px;position:relative;text-align:center;padding:7px 3px;border-radius:9px;background:#f9e8da;font-size:.8rem;font-weight:700;line-height:1.25}
+.aid-flow li+li{margin-top:0}
+.aid-flow li+li::before{content:"›";position:absolute;top:50%;left:-6px;transform:translateY(-50%);font-weight:900;color:#925248}
+.legacy-types article:nth-child(2) .aid-flow li{background:#f4ded4}
+.aid-flow svg,.legacy-chapters svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.honest-flow li{background:#fff0e2}
+.benefit-list.legacy-chapters li{display:grid;grid-template-columns:25px minmax(0,1fr);gap:8px;align-items:center;padding:5px 2px}
+.legacy-chapters svg{color:#864234;background:#f8e7db;border-radius:8px;padding:3px;width:24px;height:24px}
+@media(min-width:481px) and (max-width:565px){.aid-flow li{font-size:.75rem}}
+.opus-panel h2{line-height:1.45}.opus-panel>p{margin:.8rem 0}.opus-list{display:grid;gap:.6rem;text-align:left;list-style:none;padding:0}.opus-list li{background:#fff6ef;border:1px solid #efd8cc;padding:.65em .8em;border-radius:10px}.opus-list li::before{content:"✓";color:#a4473f;font-weight:900;margin-right:.5em}.opus-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:0;list-style:none;margin:1rem 0}.opus-flow li{text-align:center;background:#f9e8da;border-radius:11px;color:#703f35;padding:.6em .32em;line-height:1.35;font-size:.78rem;font-weight:700}.opus-flow b{display:block;letter-spacing:.08em;color:#a4473f;margin-bottom:.35em}.opus-types article h3{margin-bottom:.5em}.opus-types strong{display:block;margin-top:.5em;color:#8d4537;font-size:.9rem}.opus-stack{display:grid;gap:13px;margin-top:1rem}.opus-card{display:grid;grid-template-columns:2.4rem 1fr;gap:.7rem;border:1px solid #eed7cc;border-radius:14px;background:#fff9f4;padding:.9rem;color:#493e3c}.opus-card h3,.opus-facts h3{font-size:1rem;color:#834437;line-height:1.4}.opus-card p+ p{margin-top:.5em}.opus-number{align-self:start;background:#a4473f;color:#fff;width:2.2rem;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;font-size:.8rem;letter-spacing:.08em;font-weight:900}.opus-facts>a,.opus-facts p a{text-decoration:underline}.opus-note{color:#7a493e;font-size:.9em}.opus-copy{margin-top:1rem;border:1px solid #e8c9bb;border-radius:14px;padding:.9rem;background:#fffaf6}.opus-copy pre{white-space:pre-wrap;font:inherit;font-size:.91rem;line-height:1.62;background:#faece3;border-radius:9px;padding:.8rem;margin:.5rem 0}.opus-button{border:0;border-radius:8px;background:#a4473f;color:#fff;font-weight:800;padding:.52rem .92rem}.opus-panel fieldset label{display:flex;gap:.55rem;align-items:baseline;line-height:1.45}.opus-panel fieldset input{flex:none}.opus-panel details summary{color:inherit}.opus-panel a{text-underline-offset:.2em}
+
+.guide-graphic{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(0,1fr);gap:.65rem;margin:1.1rem 0}
+.guide-graphic li{font-size:.875rem;padding:.65rem .16rem;min-width:0;overflow-wrap:anywhere}
+.guide-graphic li+li::before{left:-.64rem}
+.guide-graphic svg{width:30px;height:30px}
+.visual-step p{font-size:1rem;line-height:1.7;margin:.65rem 0}
+.visual-step h2{line-height:1.35;margin:.2rem 0 .65rem}
+.visual-step h3{font-size:1.03rem;line-height:1.45;margin:0 0 .55rem}
+.guide-box{padding:1rem;margin:.85rem 0;border:1px solid #e5c8b9;border-radius:14px;background:#fff7f1}
+.rule-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+.rule-grid>div{background:#fff;border-radius:10px;padding:.65rem;border:1px solid #edded4}
+.rule-grid b{color:#814235;line-height:1.4;font-size:.96rem;display:block}
+.rule-grid p{margin:.28rem 0 0;font-size:.89rem;line-height:1.55}
+.ratio-demo{display:flex;align-items:center;justify-content:center;gap:.8rem;text-align:center;color:#793e32;font-weight:700}
+.ratio-demo span:not([aria-hidden]){background:#f0d7c9;display:grid;place-content:center;border-radius:.55rem;padding:.3rem .55rem}
+.wide-demo{width:46%;aspect-ratio:16/9}.tall-demo{width:min(31%,80px);aspect-ratio:9/16}.ratio-demo b{display:block;font-size:1.2rem}
+.ypp{text-align:center}.ypp>b,.ypp>span{display:block;margin-bottom:.45rem}
+.tool-cta{display:flex;width:fit-content;min-height:48px;align-items:center;justify-content:center;margin:.85rem auto .2rem;padding:.7rem 1.25rem;border-radius:12px;background:#873e35;color:#fff;font-weight:800;text-decoration:none;text-align:center;box-shadow:0 3px 0 #683029}
+.tool-cta:focus-visible{outline:3px solid #301d18;outline-offset:3px}
+.faq-guide details{border:1px solid #e5c8b9;border-radius:11px;padding:.65rem .8rem;margin:.65rem 0;background:#fff9f5}
+.faq-guide summary{font-weight:750;font-size:1rem;cursor:pointer}
+@media(max-width:390px){.guide-graphic{gap:.45rem}.guide-graphic li+li::before{left:-.44rem}.guide-graphic li{font-size:.8rem}.guide-graphic svg{width:24px;height:24px}}
+/* Mobile editorial measure and illustrated explanations. */
+.rules-stack{display:grid;gap:.7rem}
+.rule-card{background:#fff;border:1px solid #eddbd0;border-radius:12px;padding:.7rem .8rem}
+.rule-card h4{display:flex;align-items:center;gap:.55rem;margin:0;font-size:1.02rem;color:#793c31}
+.rule-card svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.8;flex:none}
+.rule-card:nth-child(3){background:#fff5f3}.rule-card ul{margin:.4rem 0 .2rem;padding-left:1.25rem}
+.rule-card li{font-size:.91rem;line-height:1.55;margin-block:.27rem}
+.remove-rule{margin:.65rem 0 0;padding:.5rem .65rem;background:#f6e6df;border-radius:10px}.remove-rule p{font-size:.91rem;margin:0}
+.fork-chart{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+.fork-chart article{background:#fff;border-radius:10px;padding:.6rem;border:1px solid #eddbd0}
+.fork-chart b,.fork-chart strong{display:block;color:#793c31;line-height:1.35}
+.fork-chart b{font-size:.88rem}.fork-chart strong{font-size:.88rem;margin:.4rem 0;border-bottom:1px solid #e7d4c7;padding-bottom:.35rem}
+.fork-chart p,.visual-step p.under-diagram{font-size:.875rem;line-height:1.58}
+.review-diagram{margin-inline:0}.review-diagram figcaption{font-weight:750;color:#793c31;margin-bottom:.65rem}
+.review-map{display:grid;grid-template-columns:minmax(58px,23%) 1fr;gap:.5rem;align-items:center}
+.screen-demo{aspect-ratio:9/16;padding:5px;border:2px solid #9c5d4b;border-radius:12px;background:#f5e0d6}
+.screen-demo svg{width:100%;height:100%;fill:none;stroke:#9c5d4b;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.review-map ol{margin:0;padding:0;list-style:none;display:grid;gap:.4rem;counter-reset:fig}
+.review-map li{position:relative;padding-left:1.4rem;counter-increment:fig;font-size:.88rem;line-height:1.52}
+.review-map li::before{content:counter(fig);position:absolute;left:0;top:.13rem;border-radius:50%;width:1rem;height:1rem;text-align:center;font-size:.67rem;font-weight:800;background:#985848;color:#fff}
+.review-map b,.review-map span{display:block}.review-map b{color:#793c31}
+.jp-unit{display:inline-block;max-width:100%;white-space:nowrap;vertical-align:baseline}
+@media(max-width:420px){.visual-step,.holo-example{padding-inline:.75rem}.guide-graphic li{overflow-wrap:normal}.fork-chart article{padding:.5rem .4rem}}
+@supports (word-break:auto-phrase){h2,h3,h4,summary,p,li{word-break:auto-phrase}}
+
+.soft-line{display:inline-block;white-space:nowrap}
+.edited-worries li p{min-width:0}
+@media(max-width:410px){.edited-worries li p{font-size:.91rem}.edited-worries>p{font-size:.86rem}}
+@media(max-width:340px){.soft-line{white-space:normal;word-break:normal}}
+.guide-illustration{margin:.9rem 0;background:#fbede3;border:1px solid #e9d3c7;border-radius:15px;padding:.85rem .65rem;text-align:center;color:#623d32}
+.guide-illustration figcaption{font-weight:800;font-size:1rem;margin-bottom:.5rem}
+.art-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;list-style:none;padding:0;margin:0}
+.art-steps li{display:grid;justify-items:center;align-content:start;line-height:1.35;min-width:0}
+.art-steps .mini-art{width:100%;max-width:101px;height:auto;display:block}
+.art-steps b{font-size:.8rem;line-height:1.25;color:#4d2f26}
+.art-steps small{margin-top:.25em;font-size:.72rem;color:#624539}
+.ratio-picture>.mini-art{width:min(100%,26rem);height:auto;display:block;margin:auto}
+.ratio-keys{display:flex;justify-content:space-around;font-size:.82rem}
+.visual-step p.quiet{font-size:.89rem;line-height:1.55}
+.gate-track{display:grid;grid-template-columns:1fr 1.18fr 1fr;align-items:center;gap:.35rem;position:relative}
+.gate-track::before{content:"";position:absolute;top:48%;left:14%;right:14%;border-top:2px dashed #b48270}
+.gate-track div{position:relative;z-index:1;padding:.4rem .2rem;border-radius:.75rem;background:#fff7f1}
+.gate-track span{display:block;font-size:1.6rem;color:#7a4839;line-height:1.25}
+.gate-track b{font-size:.85rem;white-space:nowrap}
+.gate-track .gate-door{border:2px solid #66917c;background:#f0f7ed}
+.gate-door span{color:#48755c}
+.quickfacts [data-icon]::before{content:attr(data-icon);display:grid;width:1.75rem;aspect-ratio:1;place-items:center;border-radius:50%;margin-bottom:.28rem;background:#f5ded0;color:#673e34;font-weight:900}
+.holo-example{font-variant-east-asian:normal;letter-spacing:0}
+.holo-example li{padding-left:0;word-break:auto-phrase}
+.holo-example .soft-line{max-width:100%}
+@media(max-width:420px){.rule-card{padding:.6rem .55rem}.rule-card li{font-size:.86rem}}
+.honest-story .honest-amount{display:block;color:#843d32}
+@media (max-width:560px){
+.honest-story{padding-inline:.85rem}
+.honest-story p{font-size:clamp(.79rem,3.65vw,1rem);line-height:1.85}
+.honest-story p>span,.honest-story p strong span{display:block}
+.honest-story p strong{display:block}.honest-story p b{font-weight:700}
+.honest-story .honest-amount{font-size:1.1em;font-weight:850}
+}</style><link rel="stylesheet" href="theme.css"></head>
+<body>
+<main class="page" id="top">
+  <header class="hero">
+    <div class="minaguide-banner">
+      <img src="mina-line-banner-scene.webp" width="1280" height="720" alt="" fetchpriority="high">
+      <div class="minaguide-type">
+        <div class="minaguide-cap"><svg viewBox="0 0 26 22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M13 6L3 2v14l10 4 10-4V2L13 6v14"/></svg>初心者向け・コピペで進める保存版</div>
+        <p>家事と育児の合間に、<br>やりたかった作業をひとつ進める</p>
+        <span class="minaguide-stamp">みな流</span>
+        <h1><span>ChatGPT×LINE</span><span>着せかえ 4STEP</span></h1>
+        <svg class="minaguide-petals" viewBox="0 0 190 22" aria-hidden="true" fill="#878e62"><path d="M7 12q17-8 36-6L24 13q-8-2-17-1m12 0q4 10 14 7-7-6-14-7M28 8Q29 0 40 0q-4 8-12 8M183 12q-17-8-36-6l19 7q8-2 17-1m-12 0q-4 10-14 7 7-6 14-7m-9-4q-1-8-12-8 4 8 12 8"/><circle cx="95" cy="10" r="1.7"/></svg>
+      </div>
+    </div>
+    <p class="intro"><span class="keep">キャラを1体決めるところから</span><span class="keep">LINEの審査・販売まで。</span></p>
+    <a class="profile" href="https://www.instagram.com/mina_ai_fukugyo/">
+      <img src="mina-avatar.png" alt="" width="48" height="48">
+      <span><small>AI×SNSで在宅収入を叶える主婦</small><strong>みな</strong> <span class="handle">@mina_ai_fukugyo</span></span>
+    </a>
+  </header>
+
+  <section class="section benefits restored-panel" id="line-benefits" aria-labelledby="benefits-title">
+    <p class="eyebrow book-kicker">ノウハウを凝縮した限定デジタルブック</p>
+    <h2 id="benefits-title">『AIマネタイズの教科書』</h2>
+    <p class="book-invite"><span class="phrase">公式LINEに</span><wbr><span class="phrase">お友だち登録して</span><wbr><span class="phrase">いただいた方限定で</span><br>無料プレゼント中🎁</p>
+    <a class="line-banner" href="https://mimatsu037.github.io/line-link/" aria-label="公式LINEで無料で受け取る"><img src="line-benefits-cta.jpg" alt="AIマネタイズの教科書｜公式LINEで無料で受け取る"></a>
+    <div class="benefit-list legacy-chapters">
+      <h3>📖 教科書の中身を少しだけご紹介！</h3>
+      <ul>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 12l8-8"/></svg><span>第一章: いま一番始めやすいAIマネタイズ手法</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4zM8 9h8m-8 3h5"/></svg><span>第二章: ChatGPT収益化プロンプト</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></svg><span>第三章: AIマネタイズ神テンプレート</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 7a4 4 0 0 0-4 5l-5 5 2 2 5-5a4 4 0 0 0 5-4l-3 2-2-2z"/></svg><span>第四章: マネタイズのための生成AIツール3選</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M7 15l4-5 3 2 5-6m-4 0h4v4"/></svg><span>第五章: AI×SNSで収益を生むリアル事例</span></li>
+      </ul>
+    </div>
+    <p class="book-summary">150万円の損失からようやく掴み取った、<br><span class="phrase">「寝かしつけ後の30分が</span><wbr><span class="phrase">"収入を生む時間"に変わる</span><wbr><span class="phrase">実践マニュアル」を</span><wbr><span class="phrase">一冊に詰め込みました。</span></p>
+    <aside class="after">
+      <span class="eyebrow book-support-tag">特別企画</span>
+      <h3>希望者限定『AI収益化サポート会』の実施</h3>
+      <p><span class="phrase">LINE読者様限定で、</span><wbr><span class="phrase">お家で安全に進められる</span><wbr><span class="phrase">特別なサポート会を</span><wbr><span class="phrase">ご案内しています🌱</span></p>
+    </aside>
+  </section>
+
+  
+<section class="section worries restored-panel edited-worries" aria-labelledby="worries-title">
+    <h2 id="worries-title">こんなお悩みありませんか？</h2>
+    <ul>
+      <li><span aria-hidden="true">😰</span><p>スーパーの買い物で値上げにため息。<br><strong>毎月のやりくりがしんどい…</strong></p></li>
+      <li><span aria-hidden="true">😰</span><p><span class="soft-line">「子どもの将来の選択肢を</span><br><span class="soft-line">広げたい」でも、</span><br><strong><span class="phrase">働きに出る</span><wbr><span class="phrase">まとまった時間はない</span></strong></p></li>
+      <li><span aria-hidden="true">😰</span><p><span class="soft-line"><span class="phrase">在宅ワークに</span><wbr><span class="phrase">興味はあるけど、</span></span><br><span class="soft-line"><strong>特別なスキルがないから無理</strong></span><br><span class="soft-line">だと思っている</span></p></li>
+    </ul>
+    <p>物価は上がるのに、使えるお金は増えない。<br><span class="soft-line">変わりたいと願いつつ、忙しさに追われて</span><br><span class="soft-line"><strong>「何も変わらないまま1年が過ぎる」</strong>…</span><br>実はこれ、一番もったいない状態なんです。</p>
+    <figure class="mina-scene mina-phone mina-photo-phone"><img src="mina-light-phone.webp" width="1350" height="575" loading="lazy" decoding="async" alt="明るい室内でスマートフォンを手にするイメージ"></figure>
+  </section>
+
+<section class="section story" aria-labelledby="story-title">
+    <div class="story-card">
+      <img src="my-story-banner.png" alt="MY STORY 私もずっと、仕方ないと思っていました。">
+      <h2 id="story-title"><span class="keep">私も、家事と育児で</span><span class="keep">一日が終わっていました</span></h2>
+      <p><span class="phrase">専業主婦の頃は、</span><wbr><span class="phrase">自分の欲しいものを</span><wbr><span class="phrase">買うにも</span><wbr><span class="phrase">夫に遠慮して、</span><wbr><span class="phrase">つい我慢していました。</span></p>
+      <p><span class="phrase">自分でも</span><wbr><span class="phrase">収入を作りたくて、</span><wbr><span class="phrase">物販やハンドメイド、</span><wbr><span class="phrase">ポスティングにも挑戦。</span><br><span class="phrase">それでも、</span><wbr><span class="phrase">時間をかけた分だけ</span><wbr><span class="phrase">結果が出るわけでは</span><wbr><span class="phrase">ありませんでした。</span></p>
+      <p><span class="phrase">AIも最初は、</span><wbr><span class="phrase">子どもの夜泣きを</span><wbr><span class="phrase">相談するくらい。</span><br><span class="phrase">少しずつ</span><wbr><span class="phrase">使い方を覚えて、</span><wbr><span class="phrase">暮らしの合間にできる</span><wbr><span class="phrase">仕事を増やしました。</span></p>
+      <p><span class="phrase">だから、</span><wbr><span class="phrase">これから始める人には、</span><wbr><span class="phrase">何をどの順番で</span><wbr><span class="phrase">進めるかが分かる形で</span><wbr><span class="phrase">届けたい。</span><br><span class="phrase">今回は、</span><wbr><span class="phrase">キャラの見た目を</span><wbr><span class="phrase">そろえるところから、</span><wbr><span class="phrase">LINEの審査・販売までを</span><wbr><span class="phrase">4つに分けました。</span></p>
+      <p class="story-callout"><span class="keep">まずは好きなモチーフを</span><span class="keep">1つ選んでみてね。</span></p>
+    </div>
+  </section>
+
+
+<section class="section restored-panel opus-panel" id="setup"><p class="eyebrow">ChatGPT × LINE</p><h2>何を作る？</h2>
+<p>着せかえは、スタンプとは別。<br>トークの背景から画面のボタンまで、<br>LINEの見た目をまとめて変えられます。</p>
+<h3 class="theme-subheading"><span class="phrase">着せ替えが穴場なのは</span><br><mark class="theme-reason">揃えるのが大変だから</mark></h3>
+<div class="theme-map">
+  <div class="map-visual">
+    <div class="map-screen" role="img" aria-label="着せかえで変わる場所のイメージ。プロフィール、トークの背景、メニューボタン。">
+      <div class="map-status"><span>9:41</span><span>● ▰</span></div>
+      <div class="map-screenhead"><span class="map-avatar"></span><span>プロフィール</span><b>①</b></div>
+      <div class="map-bubbles"><i></i><i></i><i></i><b>②</b></div>
+      <div class="map-tabbar"><span>⌂</span><span>◇</span><span>⋯</span><b>③</b></div>
+    </div>
+    <div class="map-key"><span class="map-eyebrow">LINEの画面が</span><strong>まるごと変わる</strong><ul><li><b>①</b> プロフィール</li><li><b>②</b> トーク背景</li><li><b>③</b> メニューボタン</li></ul><span class="map-fine">このほか販売用画像やパスコード画面も。</span></div>
+  </div>
+  <div class="map-count"><div><b>約60</b>点</div><p>公式ガイドに掲載されている画像数。<br>旧形式のメニュー背景とトーク背景2点は任意。</p></div>
+  <details class="map-breakdown"><summary>画像の内訳を見る</summary><dl><div><dt>販売画像</dt><dd>3</dd></div><div><dt>メニュー</dt><dd>34</dd></div><div><dt>メニュー背景</dt><dd>1</dd></div><div><dt>パスコード</dt><dd>16</dd></div><div><dt>プロフィール</dt><dd>4</dd></div><div><dt>トーク背景</dt><dd>2</dd></div></dl></details>
+</div>
+<p>トーク画面のボタンから、パスコード画面まで。<br><span class="phrase">使うたびに見える場所を</span><wbr><span class="phrase">まるごと変えるから、</span><wbr><span class="phrase">画像を一つずつ描いて</span><wbr><span class="phrase">そろえるだけでも</span><wbr><span class="phrase">手間がかかります。</span><br><span class="phrase">その手間があるからこそ、</span><wbr><span class="phrase">着せかえは</span><wbr><span class="phrase">見落とされがち。</span><br><span class="phrase">ラフづくりを</span><wbr><span class="phrase">ChatGPTに任せれば、</span><wbr><span class="phrase">絵が描けなくても</span><wbr><span class="phrase">始められます。</span></p>
+<div class="theme-tip"><strong>よくある失敗：1枚ずつはかわいいのに、並べると別のキャラ</strong><br>ボタンごとに顔・色・線が違うと、<br>審査でも統一感がないと見られます。<br><span class="phrase">毎回一から</span><wbr><span class="phrase">説明する代わりに、</span><wbr><span class="phrase">最初に決めた</span><wbr><span class="phrase">「ルール表」を</span><wbr><span class="phrase">毎回貼りましょう。</span></div>
+<nav class="theme-nav" aria-label="4つのステップ"><a href="#step-1">1. キャラ</a><a href="#step-2">2. ボタン</a><a href="#step-3">3. 申請</a><a href="#step-4">4. 販売</a></nav></section><section class="section opus-panel visual-step theme-step" id="step-1"><p class="eyebrow">STEP 1</p><h2>キャラを1体に絞る</h2>
+<p>先に決めるのは、絵よりルール。<br>大きさが変わっても、同じキャラに見えるようにします。</p>
+
+<div class="route-picker" id="photo-character">
+<div class="route-switch" role="tablist" aria-label="キャラの作り方">
+<button id="route-none-tab" type="button" role="tab" data-route="none" aria-controls="route-none" aria-selected="true">写真なし</button>
+<button id="route-photo-tab" type="button" role="tab" data-route="photo" aria-controls="route-photo" aria-selected="false" tabindex="-1">写真あり</button>
+</div>
+<div class="route-cards">
+<article class="route-card" id="route-none" role="tabpanel" aria-labelledby="route-none-tab"><h3>写真なしで作る</h3><p>好きなモチーフから。<br>先に見た目のルールを決めます。</p>
+<div class="quick-prompt"><div class="quick-top"><strong>キャラのルール表を作る</strong><button type="button" data-copy="line-p1" aria-label="キャラのルール表用プロンプトをコピー">コピー</button></div><details class="theme-prompt"><summary>プロンプトを見る</summary><div class="prompt-inner"><pre id="line-p1">ChatGPTとLINE Creators Marketで、LINE着せかえを作ります。
+［コウテイペンギンのひな］をモチーフに、オリジナルのキャラを1体だけ考えて。見本は［こゆき］という名前で、こげ茶・クリーム白・杏色の配色にしたいです。
+小さく表示したときに分かるように、丸や楕円、三角を使ってシンプルに。細かい模様を入れず、白い背景でも黒い背景でも見分けられる形にして。見本画像を作るときの背景は透過しない前提で。
+今は絵を描かず、名前、顔・体の形と比率、パーツの位置、色（HEXで3色以内）、輪郭の太さ、余白、毎回変えない点をルール表にして。白黒それぞれの背景で見づらくならない工夫も一言添えて。</pre></div></details></div>
+<div class="mock-wrap"><h4>LINEで使うと、こんな感じ</h4><figure class="real-figure"><div class="line-mock koyuki" data-line-mock><div class="mock-status"><b>9:41</b><span>▴ ▰</span></div><div class="mock-title"><span class="mock-back" aria-hidden="true">‹</span><b data-mock-title>トーク</b><span aria-hidden="true">⋯</span></div><div class="mock-chat" data-mock-chat><span class="mock-today">今日</span><div>おつかれさま！</div><div>ありがとう☺️</div><img class="mock-wall" src="actual-koyuki-0-1.webp" alt="" loading="lazy"></div><div class="mock-other" data-mock-other hidden><img src="actual-koyuki-0-1.webp" alt="" loading="lazy"><span>こゆき</span></div><div class="mock-compose" aria-hidden="true"><span>＋</span><i></i><span>☺</span></div><div class="mock-tabs" aria-label="写真なしのメニュー"><button type="button" data-mock-tab="ホーム" aria-pressed="false"><img class="tab-off" src="actual-koyuki-0-0.webp" alt="" loading="lazy"><img class="tab-on" src="actual-koyuki-0-1.webp" alt="" loading="lazy"><span>ホーム</span></button><button type="button" data-mock-tab="トーク" aria-pressed="true"><img class="tab-off" src="actual-koyuki-1-0.webp" alt="" loading="lazy"><img class="tab-on" src="actual-koyuki-1-1.webp" alt="" loading="lazy"><span>トーク</span></button><button type="button" data-mock-tab="ショッピング" aria-pressed="false"><img class="tab-off" src="actual-koyuki-2-0.webp" alt="" loading="lazy"><img class="tab-on" src="actual-koyuki-2-1.webp" alt="" loading="lazy"><span>買い物</span></button><button type="button" data-mock-tab="ニュース" aria-pressed="false"><img class="tab-off" src="actual-koyuki-3-0.webp" alt="" loading="lazy"><img class="tab-on" src="actual-koyuki-3-1.webp" alt="" loading="lazy"><span>ニュース</span></button><button type="button" data-mock-tab="アプリ" aria-pressed="false"><img class="tab-off" src="actual-koyuki-4-0.webp" alt="" loading="lazy"><img class="tab-on" src="actual-koyuki-4-1.webp" alt="" loading="lazy"><span>アプリ</span></button></div></div></figure></div></article>
+<article class="route-card" id="route-photo" role="tabpanel" aria-labelledby="route-photo-tab" hidden><h3>写真ありで作る</h3><p>子どもやペットの写真を添付。<br>9つのテイストから1つ選びます。</p>
+<div class="quick-prompt"><div class="quick-top"><strong>9テイストを1枚に出す</strong><button type="button" data-copy="photo-p1" aria-label="9テイスト用プロンプトをコピー">コピー</button></div><details class="theme-prompt"><summary>プロンプトを見る</summary><div class="prompt-inner"><pre id="photo-p1">添付した写真を参考に、LINE着せかえに使うキャラクターのテイストを9種類、正方形1枚の3列×3行に並べてください。9マスとも同じ子・同じ正面向き・同じ表情・同じ体の大きさにして、ポーズではなく描き方だけ変えてください。
+
+左上から順に、1.淡い水彩、2.色鉛筆、3.絵本風のガッシュ、4.シンプルな線画、5.丸いフラットイラスト、6.クレヨン、7.フェルト人形、8.粘土フィギュア、9.レトロなシール風。
+
+子どもは髪型と雰囲気だけ残し、本人と同じ顔立ちにはしない。ペットは耳の形と毛色、左右の模様の位置を残す。各マスに余白を取り、全身が欠けないように。背景は無地の白。文字・番号・ロゴ・余計な小物は入れないでください。</pre></div></details></div>
+<div class="quick-prompt"><div class="quick-top"><strong>選んだキャラを1体にする</strong><button type="button" data-copy="photo-pick" aria-label="基準キャラ用プロンプトをコピー">コピー</button></div><details class="theme-prompt"><summary>プロンプトを見る</summary><div class="prompt-inner"><pre id="photo-pick">添付した9案のうち［上段左、または好きな位置］だけを使って、LINE着せかえ用の基準キャラを1体、正方形1枚にしてください。選んだ絵の顔・髪型や耳・毛色や模様・頭身・線・塗り方は変えず、正面向きの全身を中央に。透明背景で、上下左右に余白を残し、文字と小物は入れない。</pre></div></details></div>
+<small class="route-note">名前・名札・園名などが写っていない写真を使ってね。</small>
+<div class="mock-wrap"><h4>LINEで使うと、こんな感じ</h4><figure class="real-figure"><div class="line-mock photo" data-line-mock><div class="mock-status"><b>9:41</b><span>▴ ▰</span></div><div class="mock-title"><span class="mock-back" aria-hidden="true">‹</span><b data-mock-title>トーク</b><span aria-hidden="true">⋯</span></div><div class="mock-chat" data-mock-chat><span class="mock-today">今日</span><div>おつかれさま！</div><div>ありがとう☺️</div><img class="mock-wall" src="actual-photo-character.webp" alt="" loading="lazy"></div><div class="mock-other" data-mock-other hidden><img src="actual-photo-character.webp" alt="" loading="lazy"><span>おうちトーク</span></div><div class="mock-compose" aria-hidden="true"><span>＋</span><i></i><span>☺</span></div><div class="mock-tabs" aria-label="写真ありのメニュー"><button type="button" data-mock-tab="ホーム" aria-pressed="false"><img class="tab-off" src="actual-photo-tab-0.webp" alt="" loading="lazy"><img class="tab-on" src="actual-photo-tab-1.webp" alt="" loading="lazy"><span>ホーム</span></button><button type="button" data-mock-tab="トーク" aria-pressed="true"><img class="tab-off" src="actual-photo-tab-1.webp" alt="" loading="lazy"><img class="tab-on" src="actual-photo-tab-2.webp" alt="" loading="lazy"><span>トーク</span></button><button type="button" data-mock-tab="ショッピング" aria-pressed="false"><img class="tab-off" src="actual-photo-tab-2.webp" alt="" loading="lazy"><img class="tab-on" src="actual-photo-tab-3.webp" alt="" loading="lazy"><span>買い物</span></button><button type="button" data-mock-tab="ニュース" aria-pressed="false"><img class="tab-off" src="actual-photo-tab-3.webp" alt="" loading="lazy"><img class="tab-on" src="actual-photo-tab-4.webp" alt="" loading="lazy"><span>ニュース</span></button><button type="button" data-mock-tab="アプリ" aria-pressed="false"><img class="tab-off" src="actual-photo-tab-4.webp" alt="" loading="lazy"><img class="tab-on" src="actual-photo-tab-0.webp" alt="" loading="lazy"><span>アプリ</span></button></div></div></figure></div></article></div></div>
+<p class="theme-tip">写真なしはルール表、写真ありは選んだキャラ画像を保存。<br>STEP2とSTEP3でも同じものを使います。</p>
+<p><a class="official-link" href="https://chatgpt.com/">ChatGPTを開く</a></p></section><section class="section opus-panel visual-step theme-step" id="step-2"><p class="eyebrow">STEP 2</p><h2>ボタンはON・OFFをペアで</h2>
+
+<p><span class="phrase">同じキャラのまま、</span><wbr><span class="phrase">選んでいないとき（OFF）と、</span><wbr><span class="phrase">選んだとき（ON）を</span><wbr><span class="phrase">作ります。</span><br><span class="phrase">色で変えても、</span><wbr><span class="phrase">手や翼を少し上げる</span><wbr><span class="phrase">ポーズで変えてもOK。</span></p>
+<div class="quick-prompt"><div class="quick-top"><strong>5タブまとめて作る｜色で切り替え</strong><button type="button" data-copy="line-p2" aria-label="5タブまとめて作る｜色で切り替えをコピー">コピー</button></div><details class="theme-prompt"><summary>プロンプトを見る</summary><div class="prompt-inner"><pre id="line-p2">添付の基準キャラ（または下のルール表）を使い、LINE着せかえのタブ用アイコンをまとめて1枚の比較シートにしてください。2列×5行。左列はOFF（未選択）、右列はON（選択中）。上から「ホーム＝家」「トーク＝吹き出し」「ショッピング＝買い物袋」「ニュース＝新聞」「アプリ＝4マス」の順番。
+
+10個すべて、同じキャラの顔・髪型や耳・模様・配色・頭身・線の太さを維持。各ペアはモチーフと大きさ、視線の位置をそろえてください。
+左列は小物を輪郭線だけで描き、右列は同じ形・位置・大きさの小物に色を塗ってください。キャラのポーズは変えないでください。
+
+1マスに1アイコン。均等な幅・高さのマスに、切り分けられる余白を残し、はみ出しや重なりを避ける。見本用の背景は無地の白。文字・枠線・バッジなし。
+
+［画像を添付しない場合は、STEP1のルール表をここに貼る］</pre></div></details></div>
+<div class="quick-prompt"><div class="quick-top"><strong>5タブまとめて作る｜ポーズで切り替え</strong><button type="button" data-copy="line-p2-pose" aria-label="ポーズで切り替えるプロンプトをコピー">コピー</button></div><details class="theme-prompt"><summary>プロンプトを見る</summary><div class="prompt-inner"><pre id="line-p2-pose">添付の基準キャラ（または下のルール表）を使い、LINE着せかえのタブ用アイコンをまとめて1枚の比較シートにしてください。2列×5行。左列はOFF（未選択）、右列はON（選択中）。上から「ホーム＝家」「トーク＝吹き出し」「ショッピング＝買い物袋」「ニュース＝新聞」「アプリ＝4マス」の順番。
+
+10個すべて、同じキャラの顔・髪型や耳・模様・配色・頭身・線の太さを維持。各ペアはモチーフと大きさ、視線の位置をそろえてください。
+両列とも同じフルカラーで描き、色・濃さ・モチーフの塗り方は同じ。左列のOFFは両手（前足）を下ろす。右列のONだけ、画面左側の片手（前足）を耳の横まで上げて小さく手を振る。小物は各マスでキャラの反対側に置き、ペアで同じ位置・色・大きさにする。各行の左右で、片手（前足）の高さがひと目で違うことを確認してから出力してください。
+
+1マスに1アイコン。均等な幅・高さのマスに、切り分けられる余白を残し、はみ出しや重なりを避ける。見本用の背景は無地の白。文字・枠線・バッジなし。
+
+［画像を添付しない場合は、STEP1のルール表をここに貼る］</pre></div></details></div><section class="reference-gallery" aria-labelledby="icon-reference-title">
+<div class="gallery-heading"><h3 id="icon-reference-title">参考例</h3><span>横にスワイプ</span></div>
+<div class="gallery-set" role="group" aria-labelledby="gallery-pose-title">
+<h4 id="gallery-pose-title">ポーズで切り替え</h4>
+<div class="gallery-track" tabindex="0" aria-label="ポーズで切り替えの参考例">
+<figure><figcaption>ホーム</figcaption><div class="gallery-states" aria-hidden="true"><span>OFF</span><span>ON</span></div><div class="gallery-art"><img src="example-pose-1.webp" alt="ホーム。左：手を下ろしたOFF、右：片手を上げたON。" width="1024" height="325" loading="lazy"></div></figure>
+<figure><figcaption>トーク</figcaption><div class="gallery-states" aria-hidden="true"><span>OFF</span><span>ON</span></div><div class="gallery-art"><img src="example-pose-2.webp" alt="トーク。左：手を下ろしたOFF、右：片手を上げたON。" width="1024" height="294" loading="lazy"></div></figure>
+<figure><figcaption>ショッピング</figcaption><div class="gallery-states" aria-hidden="true"><span>OFF</span><span>ON</span></div><div class="gallery-art"><img src="example-pose-3.webp" alt="ショッピング。左：手を下ろしたOFF、右：片手を上げたON。" width="1024" height="294" loading="lazy"></div></figure>
+<figure><figcaption>ニュース</figcaption><div class="gallery-states" aria-hidden="true"><span>OFF</span><span>ON</span></div><div class="gallery-art"><img src="example-pose-4.webp" alt="ニュース。左：手を下ろしたOFF、右：片手を上げたON。" width="1024" height="291" loading="lazy"></div></figure>
+<figure><figcaption>アプリ</figcaption><div class="gallery-states" aria-hidden="true"><span>OFF</span><span>ON</span></div><div class="gallery-art"><img src="example-pose-5.webp" alt="アプリ。左：手を下ろしたOFF、右：片手を上げたON。" width="1024" height="332" loading="lazy"></div></figure>
+</div>
+<div class="gallery-dots" aria-label="参考例を選ぶ"><button type="button" aria-label="ホーム" aria-current="true"></button><button type="button" aria-label="トーク" aria-current="false"></button><button type="button" aria-label="ショッピング" aria-current="false"></button><button type="button" aria-label="ニュース" aria-current="false"></button><button type="button" aria-label="アプリ" aria-current="false"></button></div>
+</div>
+<div class="gallery-set" role="group" aria-labelledby="gallery-color-title">
+<h4 id="gallery-color-title">色で切り替え</h4>
+<div class="gallery-track" tabindex="0" aria-label="色で切り替えの参考例">
+<figure><figcaption>ホーム</figcaption><div class="gallery-states" aria-hidden="true"><span>OFF</span><span>ON</span></div><div class="gallery-art"><img src="example-color-1.webp" alt="ホーム。左：線画のOFF、右：色付きのON。" width="700" height="350" loading="lazy"></div></figure>
+<figure><figcaption>トーク</figcaption><div class="gallery-states" aria-hidden="true"><span>OFF</span><span>ON</span></div><div class="gallery-art"><img src="example-color-2.webp" alt="トーク。左：線画のOFF、右：色付きのON。" width="700" height="350" loading="lazy"></div></figure>
+<figure><figcaption>ショッピング</figcaption><div class="gallery-states" aria-hidden="true"><span>OFF</span><span>ON</span></div><div class="gallery-art"><img src="example-color-3.webp" alt="ショッピング。左：線画のOFF、右：色付きのON。" width="613" height="311" loading="lazy"></div></figure>
+<figure><figcaption>ニュース</figcaption><div class="gallery-states" aria-hidden="true"><span>OFF</span><span>ON</span></div><div class="gallery-art"><img src="example-color-4.webp" alt="ニュース。左：線画のOFF、右：色付きのON。" width="613" height="288" loading="lazy"></div></figure>
+<figure><figcaption>アプリ</figcaption><div class="gallery-states" aria-hidden="true"><span>OFF</span><span>ON</span></div><div class="gallery-art"><img src="example-color-5.webp" alt="アプリ。左：線画のOFF、右：色付きのON。" width="613" height="321" loading="lazy"></div></figure>
+</div>
+<div class="gallery-dots" aria-label="参考例を選ぶ"><button type="button" aria-label="ホーム" aria-current="true"></button><button type="button" aria-label="トーク" aria-current="false"></button><button type="button" aria-label="ショッピング" aria-current="false"></button><button type="button" aria-label="ニュース" aria-current="false"></button><button type="button" aria-label="アプリ" aria-current="false"></button></div>
+</div>
+</section>
+<p class="theme-tip"><span class="phrase">このプロンプトは、</span><wbr><span class="phrase">まず日本向けに表示される</span><wbr><span class="phrase">5タブの見本10個を</span><wbr><span class="phrase">比較するもの。</span><br><span class="phrase">申請用には</span><wbr><span class="phrase">1個ずつ切り分け、</span><wbr><span class="phrase">公式一覧に沿って</span><wbr><span class="phrase">残りのメニューと</span><wbr><span class="phrase">端末別サイズ・ファイル名を</span><wbr><span class="phrase">そろえてね。</span><br><span class="phrase">ポーズを変えるときも、</span><wbr><span class="phrase">同じモチーフ・キャラだと</span><wbr><span class="phrase">ひと目で分かるように。</span></p>
+<p><a class="official-link" href="https://creator.line.me/ja/guideline/theme/detail/">メニュー画像の公式仕様を見る</a></p></section><section class="section opus-panel visual-step theme-step" id="step-3"><p class="eyebrow">STEP 3</p><h2>残りをそろえて、ZIPで申請</h2>
+<p><span class="phrase">メイン・</span><wbr><span class="phrase">メニュー背景・</span><wbr><span class="phrase">パスコード・</span><wbr><span class="phrase">プロフィール・</span><wbr><span class="phrase">トーク背景も、</span><wbr><span class="phrase">ルール表を貼って</span><wbr><span class="phrase">1種類ずつ。</span><br><span class="phrase">メイン画像は</span><wbr><span class="phrase">背景を透過せず、</span><wbr><span class="phrase">トーク背景は</span><wbr><span class="phrase">会話が読みやすい位置に</span><wbr><span class="phrase">柄を置きます。</span></p>
+<div class="theme-grid trail theme-flow"><div class="theme-tile "><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M9 5h13l6 6v20H9z M21 5v7h7 M14 18h9m-9 5h9"/></svg><b>素材を作る</b><small>共通ルールを貼る</small></div><div class="theme-tile "><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M6 9h10l3 3h11v16H6z M19 14v2m0 2v2m0 2v2"/></svg><b>ZIPにまとめる</b><small>PNGの名前も照合</small></div><div class="theme-tile "><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M7 18l7 8L29 10"/></svg><b>審査へ</b><small>プレビューを確認</small></div></div>
+<div class="quick-prompt"><div class="quick-top"><strong>トーク背景などの素材を作る</strong><button type="button" data-copy="line-p3" aria-label="トーク背景などの素材用プロンプトをコピー">コピー</button></div><details class="theme-prompt"><summary>プロンプトを見る</summary><div class="prompt-inner"><pre id="line-p3">添付した基準キャラ、または下のルール表で指定したキャラを使い、LINE着せかえの［画像の種類：例・トークルーム背景］を1枚だけ作って。STEP2のボタン画像でも、キャラの形・配色を変えずに同じ素材を使って。別のキャラを描き直さないで。
+キャラの形、色、線の太さは変えない。文字、ロゴ、比較パネルはなし。
+トークルーム背景の例：縦長9:16、淡いクリーム色。杏色の小さな丘を一番下に置き、キャラを丘の上に小さく配置。会話が入る中央は広く空ける。
+
+【ルール表】
+［STEP1で保存した表をここに貼る］</pre></div></details></div>
+<figure class="theme-output chat-example"><div class="chat-wallpaper" role="img" aria-label="杏色の丘の上に、STEP2と同じペンギンを配置したトーク背景の試作イメージ"><i class="penguin-sprite sprite-talk" aria-hidden="true"></i><span>9:41</span><b>会話の余白</b></div><figcaption>STEP2で出力した同じペンギンを再利用。<br>中央は会話を読むスペースです。</figcaption></figure><ol class="theme-list"><li><span class="phrase">公式表と照合して、</span><wbr><span class="phrase">サイズ・ファイル名・</span><wbr><span class="phrase">透過・点数を調整。</span></li><li><span class="phrase">PNGをZIPにまとめ、</span><wbr><span class="phrase">Creators Marketで</span><wbr><span class="phrase">「着せかえ」を新規登録。</span></li><li><span class="phrase">カラーと実際の見え方を</span><wbr><span class="phrase">プレビューで確認し、</span><wbr><span class="phrase">審査をリクエスト。</span></li></ol>
+<p>タイトルは40文字以内。<br><span class="phrase">全角は2文字扱いなので、</span><wbr><span class="phrase">全角だけなら20文字まで。</span><br><span class="phrase">絵文字は不可です。</span></p>
+<p class="theme-tip">例「ペンギンのこゆき｜杏色の着せかえ」。<br>探す人が入力しそうな言葉をタイトルの先頭に。<br>これは公式ルールではなく、見つけてもらう工夫です。</p>
+<p><a class="official-link" href="https://creator.line.me/ja/guideline/theme/detail/">サイズ・ファイル名を公式で確認</a> <a class="official-link" href="https://creator.line.me/ja/">Creators Marketを開く</a></p></section><section class="section opus-panel visual-step theme-step" id="step-4"><p class="eyebrow">STEP 4</p><h2>審査に通ったらリリース</h2>
+<p>審査の承認だけでは、まだ販売されません。<br>マイページで自分で<strong>「リリース」</strong>を押して販売開始です。</p>
+<div class="theme-grid trail theme-flow"><div class="theme-tile "><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M7 18l7 8L29 10"/></svg><b>承認</b><small>通知を確認</small></div><div class="theme-tile "><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M6 9h10l3 3h11v16H6z M19 14v2m0 2v2m0 2v2"/></svg><b>リリース</b><small>ボタンを押す</small></div><div class="theme-tile "><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M7 9h22v15H17l-6 5v-5H7z M12 15h12m-12 4h7"/></svg><b>使った画面を紹介</b><small>トーク画面で見せる</small></div></div>
+<p><span class="phrase">リリースしたら、</span><wbr><span class="phrase">インスタで</span><wbr><span class="phrase">自分のスマホの</span><wbr><span class="phrase">トーク画面を</span><wbr><span class="phrase">見せてみましょう。</span><br><span class="phrase">着せかえ前と後を</span><wbr><span class="phrase">並べると、</span><wbr><span class="phrase">変化がひと目で</span><wbr><span class="phrase">分かります。</span><br>トークの内容や名前は隠してから載せてね。</p>
+<p class="theme-tip">色だけ違う作品を増やすのではなく、<br>次はモチーフや構図から別の作品に。<br>他のキャラやロゴを無断で使わないことも忘れずに。</p>
+<p><a class="official-link" href="https://creator.line.me/ja/review_guideline/">着せかえの審査ガイドライン</a></p></section><section class="section opus-panel visual-step"><p class="eyebrow">今日の小さな一歩</p><h2>キャラ1体とタブの見本から</h2>
+<p>60点を今日そろえなくて大丈夫。<br><span class="phrase">「どんな子にする？」を</span><wbr><span class="phrase">決めて、</span><wbr><span class="phrase">まずタブをまとめて作って、</span><wbr><span class="phrase">小さくしても</span><wbr><span class="phrase">見分けられるか</span><wbr><span class="phrase">確かめてね。</span></p>
+<div class="checklist"><p class="check-progress" aria-live="polite"></p><label><input type="checkbox" name="rules"> 基準キャラまたはルール表を保存</label><label><input type="checkbox" name="buttons"> タブのON/OFFを比較</label><label><input type="checkbox" name="spec"> 提出ファイルを公式表と照合</label></div>
+</section><section class="section honest-restored" aria-labelledby="honest-title">
+    <h2 id="honest-title">⚠️ 正直にお伝えします。</h2>
+    <p><span class="phrase">ここまで読んで、</span><wbr><span class="phrase">「着せかえなら</span><wbr><span class="phrase">自分でも作れそう！」と</span><wbr><span class="phrase">思ったかもしれません。</span></p>
+    <p>でも実は…<br><strong>「着せかえを作ること」と<br>「見つけて使ってもらうこと」は別</strong><br>なんです。</p>
+    <ol class="aid-flow honest-flow"><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 12l8-8"/></svg><span>作品の見どころ</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 15 1 4 4-1 10-10-4-4zm8-8 4 4"/></svg><span>使った画面を見せる</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 12l3 3 5-6"/></svg><span>届ける場所を作る</span></li></ol>
+    <ul class="honest-questions">
+      <li>🤔 どんな人に使ってもらいたい？</li>
+      <li>🤔 使うと何が変わるか、どう見せる？</li>
+      <li>🤔 待っている人に、どこで届ける？</li>
+    </ul>
+    <p><span class="phrase">リリース前から、</span><wbr><span class="phrase">モチーフ選びや</span><wbr><span class="phrase">試作の変化を</span><wbr><span class="phrase">発信しておく。</span><br><span class="phrase">販売が始まったら、</span><wbr><span class="phrase">自分のトーク画面で</span><wbr><span class="phrase">使ったところを見せる。</span><br>作ることだけでなく、<strong>使う場面が伝わる投稿</strong>も用意しておくと動きやすいです。</p>
+    <div class="restored-box honest-story">
+      <h3>💔 実は私も、大失敗だらけでした</h3>
+      <p><span>私自身、過去に自己流で</span><span>副業に手を出し、なんと</span><strong class="honest-amount">150万円ものお金を失う</strong><span>という痛い経験をしています。</span></p>
+      <p><span>「私には才能がないんだ…」と</span><span>お布団の中で一人泣いた夜は</span><span>数え切れません。</span></p>
+      <p><span>そこから必死に試行錯誤し、</span><span>ようやく見つけたのが</span><strong><span>「AIを賢く活用し、</span><span>手堅くお家で収入を作るための</span></strong><span><b>『実践ノウハウと神テンプレート』」</b>でした。</span></p>
+      <p><span>私と今のあなたの違いは、</span><span>才能ではありません。</span><strong><span>「型を知っているかどうか、</span><span>失敗を避けるコツを知っているかどうか」</span></strong><span>という部分が大きいと感じています。</span></p>
+    </div>
+  </section>
+<section class="section benefits restored-panel final-offer" aria-labelledby="final-benefits-title">
+    <p class="eyebrow">👑 無料で今すぐ手に入る 👑</p>
+    <p class="eyebrow book-kicker">ノウハウを凝縮した限定デジタルブック</p>
+    <h2 id="final-benefits-title">『AIマネタイズの教科書』</h2>
+    <p class="book-invite"><span class="phrase">公式LINEに</span><wbr><span class="phrase">お友だち登録して</span><wbr><span class="phrase">いただいた方限定で</span><br>無料プレゼント中🎁</p>
+    <a class="line-banner" href="https://mimatsu037.github.io/line-link/" aria-label="公式LINEで無料で受け取る"><img src="line-benefits-cta.jpg" alt="AIマネタイズの教科書｜公式LINEで無料で受け取る"></a>
+    <div class="benefit-list legacy-chapters">
+      <h3>📖 教科書の中身を少しだけご紹介！</h3>
+      <ul>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 12l8-8"/></svg><span>第一章: いま一番始めやすいAIマネタイズ手法</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4zM8 9h8m-8 3h5"/></svg><span>第二章: ChatGPT収益化プロンプト</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></svg><span>第三章: AIマネタイズ神テンプレート</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 7a4 4 0 0 0-4 5l-5 5 2 2 5-5a4 4 0 0 0 5-4l-3 2-2-2z"/></svg><span>第四章: マネタイズのための生成AIツール3選</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M7 15l4-5 3 2 5-6m-4 0h4v4"/></svg><span>第五章: AI×SNSで収益を生むリアル事例</span></li>
+      </ul>
+    </div>
+    <p class="book-summary">150万円の損失からようやく掴み取った、<br><span class="phrase">「寝かしつけ後の30分が</span><wbr><span class="phrase">"収入を生む時間"に変わる</span><wbr><span class="phrase">実践マニュアル」を</span><wbr><span class="phrase">一冊に詰め込みました。</span></p>
+    <aside class="after">
+      <span class="eyebrow book-support-tag">特別企画</span>
+      <h3>希望者限定『AI収益化サポート会』の実施</h3>
+      <p><span class="phrase">LINE読者様限定で、</span><wbr><span class="phrase">お家で安全に進められる</span><wbr><span class="phrase">特別なサポート会を</span><wbr><span class="phrase">ご案内しています🌱</span></p>
+    </aside>
+    <a class="final-line-button" href="https://mimatsu037.github.io/line-link/">
+      <strong>💬 公式LINEで無料で受け取る</strong>
+      <span>※配布は期間限定です。お早めにお受け取りください</span>
+    </a>
+    <p class="note">※AIの進化に合わせて内容は今後アップデートする場合があります。<br>無料配布の内容・条件は予告なく変更されることがあります。</p>
+  </section>
+
+  <section class="section openchat" id="openchat" aria-labelledby="openchat-title">
+    <p class="eyebrow">Instagramだけでは伝えきれない</p>
+    <h2 id="openchat-title"><span class="keep">AI×SNSの話を、</span><span class="keep">もっと詳しく</span></h2>
+    <p class="openchat-name"><span class="keep">無料オープンチャット</span><span class="title-line keep">「みな AI×SNS活用術」</span></p>
+    <p class="next-work">日々の気付きやインスタでは伝えきれない話をシェア！</p>
+    <div class="benefit-list">
+      <h3>オプチャで発信すること</h3>
+      <ul>
+        <li><span class="keep">AIの使い方・SNSの活用法</span></li>
+        <li><span class="keep">おうちワークのはじめ方</span></li>
+        <li><span class="keep">実際に試したこと・失敗談</span></li>
+      </ul>
+    </div>
+    <a class="line-banner" href="https://line.me/ti/g2/-iZ9LBnhq6PqtsV0tf52ID7_K5QNRmfn5Hqesg?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default" aria-label="無料オープンチャット みな AI×SNS活用術に参加する">
+      <img src="openchat-mina-portrait-floral.webp" width="1360" height="765" loading="lazy" decoding="async" alt="">
+    </a>
+    <p class="note"><span class="keep">画像をタップすると</span><span class="keep">オープンチャットが開きます。</span></p>
+  </section>
+
+  <footer>
+    <a href="https://www.instagram.com/mina_ai_fukugyo/">Instagram @mina_ai_fukugyo</a>
+    <p>みな｜AI×SNSで在宅収入を叶える主婦</p>
+    <p>© 2026 みな. All Rights Reserved.</p>
+  </footer>
+</main>
+<a class="sticky-line-link" href="https://mimatsu037.github.io/line-link/" tabindex="-1" aria-hidden="true">公式LINEで5大特典を受け取る<span aria-hidden="true"></span></a>
+<div class="sr-only" role="status" id="copy-status"></div>
+
+
+</body></html>
+
